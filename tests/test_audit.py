@@ -111,6 +111,8 @@ def test_old_databases_are_migrated_and_sealed(tmp_path):
             business_name TEXT, owner_name TEXT, trade TEXT, district TEXT, state TEXT, amount INTEGER,
             score INTEGER, band TEXT, plan_json TEXT, file_json TEXT, draft_md TEXT, documents_json TEXT,
             status TEXT NOT NULL DEFAULT 'received', officer_note TEXT DEFAULT '', source TEXT DEFAULT 'owner');
+        INSERT INTO applications (ref, created_at, updated_at)
+        VALUES ('CB-2611-00001', '2026-11-01T10:00:00', '2026-11-01T10:00:00');
         CREATE TABLE events (id INTEGER PRIMARY KEY AUTOINCREMENT, ref TEXT NOT NULL, at TEXT NOT NULL,
             status TEXT NOT NULL, note TEXT DEFAULT '', actor TEXT DEFAULT '');
         INSERT INTO events (ref, at, status, note, actor) VALUES ('CB-2611-00001', '2026-11-01T10:00:00', 'received', '', 'system');
