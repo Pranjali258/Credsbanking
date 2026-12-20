@@ -121,22 +121,15 @@ def submit(*, business_name: str, owner_name: str, trade: str, district: str, st
     return ref
 
 
-
 def update_status(ref: str, status: str, note: str = "", actor: str = "officer", path: Optional[Path] = None,
                   at: Optional[str] = None) -> None:
     if status not in STATUSES:
         raise ValueError(f"Unknown status {status}")
-    normalized_ref = ref.strip().upper()
     at = at or _now()
     with connect(path) as con:
-        cur = con.execute(
-            "UPDATE applications SET status=?, officer_note=?, updated_at=? WHERE ref=?",
-            (status, note, at, normalized_ref),
-        )
-        if cur.rowcount == 0:
-            raise KeyError(normalized_ref)
-        audit.append(con, normalized_ref, at, status, note, actor)
-
+        con.execute("UPDATE applications SET status=?, officer_note=?, updated_at=? WHERE ref=?",
+                    (status, note, at, ref))
+        audit.append(con, ref, at, status, note, actor)
 
 
 def get(ref: str, path: Optional[Path] = None) -> Optional[dict]:
