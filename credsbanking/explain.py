@@ -7,7 +7,7 @@ new facts and to keep every source link. Raw statements are never sent, only res
 """
 
 from __future__ import annotations
-
+from decimal import Decimal
 import json
 import os
 from dataclasses import asdict
@@ -27,7 +27,7 @@ def template_summary(results: list[SchemeResult], plan: list[dict], score: Readi
             t["item"].format(name=r.name, status=words[r.status]) for r in good)))
     if plan:
         lines.append(t["plan"].format(items=" + ".join(t["plan_item"].format(name=p["name"], amount=_inr(p["amount"]))
-                                                       for p in plan), emi=_inr(score.emi)))
+                                                       for p in plan), emi=_inr(Decimal(score.emi) / Decimal(100))))
     fixes = sorted((f for f in score.factors if f.improve), key=lambda f: f.points - f.max_points)
     if fixes:
         lines.append(t["fix"].format(factor=fixes[0].name, improve=fixes[0].improve))
@@ -50,11 +50,12 @@ def llm_summary(results: list[SchemeResult], plan: list[dict], score: ReadinessS
     if not llm_available():
         return template_summary(results, plan, score, lang)
     import anthropic
-
+    score_data = asdict(score)
+    score_data["emi"] = score_data["emi"] / 100
     facts = {
         "scheme_results": [asdict(r) for r in results],
         "plan": plan,
-        "score": asdict(score),
+        "score": score_data,
     }
     m = i18n.meta(lang)
     language = "simple English" if m["lang"] == "en" else f"simple {m['language']} ({m['native']}), in its own script"

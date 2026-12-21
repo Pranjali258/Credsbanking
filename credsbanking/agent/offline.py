@@ -12,6 +12,7 @@ Replies are plain dicts so the UI can render them as chat bubbles and cards:
 """
 
 from __future__ import annotations
+from decimal import Decimal
 
 import re
 from dataclasses import dataclass, field
@@ -362,7 +363,7 @@ class OfflineAgent:
         a = self.s.analysis
         unit = t["months_unit"]
         rows = "\n".join(f"- **{p['name']}**: {_inr(p['amount'])} @ ~{p['rate']:g}% · {p['tenure_months']} {unit}" for p in a.plan)
-        return [self._reply(t["emi"].format(rows=rows, emi=_inr(a.score.emi)), quick=t["after_quick"])]
+        return [self._reply(t["emi"].format(rows=rows, emi=_inr(Decimal(a.score.emi) / Decimal(100))), quick=t["after_quick"])]
 
     def _prepare_application(self) -> list[dict]:
         early = self._need_analysis()
