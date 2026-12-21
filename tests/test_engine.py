@@ -1,7 +1,5 @@
 from pathlib import Path
 
-import pytest
-
 from credsbanking.models import Applicant
 from credsbanking.profile import build_profile
 from credsbanking.schemes import match_schemes, suggest_plan

@@ -7,10 +7,11 @@ new facts and to keep every source link. Raw statements are never sent, only res
 """
 
 from __future__ import annotations
-from decimal import Decimal
+
 import json
 import os
 from dataclasses import asdict
+from decimal import Decimal
 
 from . import i18n
 from .models import ReadinessScore, SchemeResult

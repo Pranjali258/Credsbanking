@@ -12,10 +12,10 @@ Replies are plain dicts so the UI can render them as chat bubbles and cards:
 """
 
 from __future__ import annotations
-from decimal import Decimal
 
 import re
 from dataclasses import dataclass, field
+from decimal import Decimal
 from typing import Optional
 
 from .. import i18n

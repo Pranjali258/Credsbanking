@@ -3,9 +3,9 @@ both the chat and the guided flow."""
 
 from __future__ import annotations
 
-from decimal import Decimal
 import os
 import re
+from decimal import Decimal
 
 import pandas as pd
 import streamlit as st

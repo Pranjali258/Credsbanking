@@ -1,10 +1,11 @@
 """Draft a loan file for the owner to review. Credsbanking never submits on its own."""
 
 from __future__ import annotations
-from decimal import Decimal
+
 import json
 from dataclasses import asdict
 from datetime import date
+from decimal import Decimal
 
 from .models import Applicant, CashFlowProfile, ReadinessScore, SchemeResult
 from .score import _inr
